@@ -36,3 +36,7 @@ export function getCards() {
   if (!Array.isArray(cards)) return [];
   return cards.filter((card) => card && typeof card.name === 'string');
 }
+
+export function getCardById(id) {
+  return getCards().find((card) => card.id === id) || null;
+}
