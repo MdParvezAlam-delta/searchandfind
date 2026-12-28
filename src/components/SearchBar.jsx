@@ -18,7 +18,11 @@ export default function SearchBar() {
     const value = e.target.value;
     setText(value);
     if (isHome) {
-      setParams(value ? { q: value } : {}, { replace: true });
+      // Update only ?q= so an active ?letter= category stays selected.
+      const next = new URLSearchParams(params);
+      if (value) next.set('q', value);
+      else next.delete('q');
+      setParams(next, { replace: true });
     } else {
       // Typing on another page takes the user to Home with the query kept in the URL.
       navigate(value ? `/?q=${encodeURIComponent(value)}` : '/');

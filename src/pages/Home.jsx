@@ -6,10 +6,12 @@ import { getCards } from '../utils/seedCards';
 export default function Home() {
   const [params] = useSearchParams();
   const query = (params.get('q') || '').trim().toLowerCase();
+  const letter = (params.get('letter') || '').toUpperCase();
   const cards = useMemo(() => getCards(), []);
 
   const results = cards
     .filter((card) => card.name.toLowerCase().includes(query))
+    .filter((card) => !letter || card.name.charAt(0).toUpperCase() === letter)
     .slice(0, 20);
 
   return (
