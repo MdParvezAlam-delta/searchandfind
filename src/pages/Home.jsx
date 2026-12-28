@@ -15,12 +15,15 @@ export default function Home() {
     .slice(0, 20);
 
   return (
-    <div className="cards-grid">
-      {results.length > 0 ? (
-        results.map((card) => <Card key={card.id} card={card} />)
-      ) : (
-        <p className="no-results">No results found</p>
-      )}
-    </div>
+    <>
+      <p className="intro">Browse the cards below, or search by name to find one quickly.</p>
+      <div className="cards-grid">
+        {results.length > 0 ? (
+          results.map((card) => <Card key={card.id} card={card} />)
+        ) : (
+          <p className="no-results">No results found</p>
+        )}
+      </div>
+    </>
   );
 }

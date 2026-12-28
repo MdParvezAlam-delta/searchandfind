@@ -308,6 +308,13 @@ a {
   margin: 0;
 }
 
+/* Home intro text */
+.intro {
+  margin: 0 0 1.25rem;
+  color: #52606d;
+  font-size: 1rem;
+}
+
 /* Responsive card grid: 4 columns desktop, 2 tablet, 1 mobile */
 @media (max-width: 1024px) {
   .cards-grid {
