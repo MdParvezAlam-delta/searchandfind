@@ -315,6 +315,12 @@ a {
   font-size: 1rem;
 }
 
+.result-count {
+  margin: -0.75rem 0 1.25rem;
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
 /* Responsive card grid: 4 columns desktop, 2 tablet, 1 mobile */
 @media (max-width: 1024px) {
   .cards-grid {

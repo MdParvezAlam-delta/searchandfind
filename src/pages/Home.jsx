@@ -17,6 +17,9 @@ export default function Home() {
   return (
     <>
       <p className="intro">Browse the cards below, or search by name to find one quickly.</p>
+      <p className="result-count">
+        Showing {results.length} of {cards.length} cards
+      </p>
       <div className="cards-grid">
         {results.length > 0 ? (
           results.map((card) => <Card key={card.id} card={card} />)
